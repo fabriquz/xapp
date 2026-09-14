@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ content, navContent }) => {
 
           <div className="flex items-center gap-6">
             <span className="text-[#AEB8D6] flex items-center gap-1.5">
-              Türkiye <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" /> Özbekistan
+              {content.bridgeText} <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
             </span>
             <button
               onClick={scrollToTop}

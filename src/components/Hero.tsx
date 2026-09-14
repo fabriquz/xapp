@@ -154,7 +154,7 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                     />
                   </circle>
 
-                  {/* Location Text: Turkey */}
+                  {/* Location Text: Origin / World */}
                   <g className="transition-transform group-hover:scale-105 duration-300">
                     <rect x="18" y="10" width="120" height="32" rx="6" fill="#14204A" stroke="#2BB3A6" strokeWidth="1.5" opacity="0.9" />
                     <circle cx="34" cy="26" r="4" fill="#2BB3A6" />
@@ -166,11 +166,11 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                       fontWeight="700"
                       fontSize="13"
                     >
-                      Türkiye
+                      {content.originName}
                     </text>
                   </g>
 
-                  {/* Location Text: Uzbekistan */}
+                  {/* Location Text: Destination / Uzbekistan */}
                   <g className="transition-transform group-hover:scale-105 duration-300">
                     <rect x="238" y="358" width="144" height="32" rx="6" fill="#14204A" stroke="#2BB3A6" strokeWidth="1.5" opacity="0.9" />
                     <circle cx="254" cy="374" r="4" fill="#2BB3A6" />
@@ -182,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                       fontWeight="700"
                       fontSize="13"
                     >
-                      Özbekistan
+                      {content.destinationName}
                     </text>
                   </g>
                 </svg>
@@ -192,11 +192,11 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
               <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#1C2B5E]/80 text-center">
                 <div className="bg-[#14204A]/70 p-2.5 rounded border border-[#1C2B5E]">
                   <span className="block text-[11px] text-[#AEB8D6]">{content.turkeyTag}</span>
-                  <span className="font-bold text-xs text-[#2BB3A6] mt-0.5 block">Istanbul / Ankara</span>
+                  <span className="font-bold text-xs text-[#2BB3A6] mt-0.5 block">{content.originHub}</span>
                 </div>
                 <div className="bg-[#14204A]/70 p-2.5 rounded border border-[#1C2B5E]">
                   <span className="block text-[11px] text-[#AEB8D6]">{content.uzbekistanTag}</span>
-                  <span className="font-bold text-xs text-[#2BB3A6] mt-0.5 block">Tashkent Hub</span>
+                  <span className="font-bold text-xs text-[#2BB3A6] mt-0.5 block">{content.uzbekistanHub}</span>
                 </div>
               </div>
             </div>
