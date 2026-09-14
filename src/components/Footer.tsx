@@ -13,12 +13,12 @@ export const Footer: React.FC<FooterProps> = ({ content, navContent }) => {
   };
 
   return (
-    <footer className="bg-[#0B122B] text-[#AEB8D6] pt-16 pb-12 border-t border-[#1C2B5E]/50">
+    <footer className="bg-[#0B122B] text-[#AEB8D6] pt-14 pb-12 border-t border-[#1C2B5E]/50">
       <div className="w-[min(1180px,100%-48px)] mx-auto">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1C2B5E]/60">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#1C2B5E]/60 items-center justify-between">
           {/* Brand info */}
-          <div className="md:col-span-6 space-y-4">
+          <div className="md:col-span-6 space-y-3">
             <a
               href="#"
               className="font-display font-black text-3xl tracking-tight text-[#F3F5F7] flex items-center gap-1.5 focus:outline-none"
@@ -29,68 +29,19 @@ export const Footer: React.FC<FooterProps> = ({ content, navContent }) => {
             <p className="text-sm md:text-base text-[#AEB8D6] max-w-sm">
               {content.tagline}
             </p>
-            <div className="flex items-center gap-2 text-xs text-[#2BB3A6] font-mono pt-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#2BB3A6] animate-pulse" />
-              <span>{content.locationNote}</span>
-            </div>
           </div>
 
           {/* Quick Links */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="font-display font-bold text-sm text-[#F3F5F7] uppercase tracking-wider">
-              {content.navigationTitle}
-            </h4>
-            <ul className="space-y-2 text-xs md:text-sm">
-              <li>
-                <a href="#nasil-calisir" className="hover:text-[#2BB3A6] transition-colors">
-                  {navContent.process}
-                </a>
-              </li>
-              <li>
-                <a href="#oyunlar" className="hover:text-[#2BB3A6] transition-colors">
-                  {navContent.showcase}
-                </a>
-              </li>
-              <li>
-                <a href="#neden-xapp" className="hover:text-[#2BB3A6] transition-colors">
-                  {navContent.whyUs}
-                </a>
-              </li>
-              <li>
-                <a href="#hakkimizda" className="hover:text-[#2BB3A6] transition-colors">
-                  {navContent.about}
-                </a>
-              </li>
-              <li>
-                <a href="#iletisim" className="hover:text-[#2BB3A6] transition-colors">
-                  {navContent.contact}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal / Social */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="font-display font-bold text-sm text-[#F3F5F7] uppercase tracking-wider">
-              {content.legalTitle}
-            </h4>
-            <ul className="space-y-2 text-xs md:text-sm">
-              <li>
-                <a href="#" className="hover:text-[#2BB3A6] transition-colors">
-                  {content.privacy}
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#2BB3A6] transition-colors">
-                  {content.terms}
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#2BB3A6] transition-colors">
-                  {content.cookiePolicy}
-                </a>
-              </li>
-            </ul>
+          <div className="md:col-span-6 flex flex-wrap items-center md:justify-end gap-6 text-sm font-medium">
+            <a href="#nasil-calisir" className="hover:text-[#2BB3A6] transition-colors">
+              {navContent.process}
+            </a>
+            <a href="#iletisim" className="hover:text-[#2BB3A6] transition-colors">
+              {navContent.contact}
+            </a>
+            <a href="mailto:info@xapp.uz" className="text-[#2BB3A6] hover:text-[#F3F5F7] transition-colors">
+              info@xapp.uz
+            </a>
           </div>
         </div>
 
@@ -101,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ content, navContent }) => {
           </div>
 
           <div className="flex items-center gap-6">
-            <span className="text-[#AEB8D6] flex items-center gap-1">
+            <span className="text-[#AEB8D6] flex items-center gap-1.5">
               Türkiye <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" /> Özbekistan
             </span>
             <button

@@ -31,10 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
 
   const navLinks = [
     { href: '#nasil-calisir', label: content.process },
-    { href: '#oyunlar', label: content.showcase },
-    { href: '#neden-xapp', label: content.whyUs },
-    { href: '#hakkimizda', label: content.about },
-    { href: '#sss', label: content.faq },
     { href: '#iletisim', label: content.contact },
   ];
 
@@ -60,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#AEB8D6]">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#AEB8D6]">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -73,12 +69,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
         </nav>
 
         {/* Right Action: Language Switcher & CTA */}
-        <div className="hidden sm:flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           {/* Language Selector Dropdown */}
           <div className="relative">
             <button
               onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded bg-[#1C2B5E]/70 hover:bg-[#1C2B5E] text-xs font-semibold text-[#F3F5F7] border border-[#2BB3A6]/30 transition-colors"
+              className="flex items-center gap-2 px-3 py-1.5 rounded bg-[#1C2B5E]/80 hover:bg-[#1C2B5E] text-xs font-semibold text-[#F3F5F7] border border-[#2BB3A6]/30 transition-colors"
               aria-label="Select language"
             >
               <Globe className="w-3.5 h-3.5 text-[#2BB3A6]" />
@@ -120,31 +116,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
           {/* Direct CTA */}
           <a
             href="#iletisim"
-            className="flex items-center gap-1.5 bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-xs md:text-sm px-4 py-2 rounded transition-all transform hover:-translate-y-0.5 shadow-md shadow-[#2BB3A6]/10"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-xs md:text-sm px-4 py-2 rounded transition-all transform hover:-translate-y-0.5 shadow-md shadow-[#2BB3A6]/10"
           >
             <span>{content.ctaButton}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
-        </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex sm:hidden items-center gap-2">
-          {/* Mobile Language Button */}
-          <button
-            onClick={() => {
-              const nextIdx = (languages.findIndex((l) => l.code === currentLang) + 1) % languages.length;
-              onLanguageChange(languages[nextIdx].code);
-            }}
-            className="p-2 rounded bg-[#1C2B5E] text-xs font-bold text-[#F3F5F7] border border-[#2BB3A6]/30 flex items-center gap-1"
-            title="Change language"
-          >
-            <span>{currentLanguageObj.flag}</span>
-            <span className="uppercase">{currentLanguageObj.code}</span>
-          </button>
-
+          {/* Mobile menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#F3F5F7] hover:text-[#2BB3A6] focus:outline-none"
+            className="p-2 text-[#F3F5F7] hover:text-[#2BB3A6] focus:outline-none md:hidden"
             aria-label="Toggle mobile menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -154,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#14204A] border-b border-[#1C2B5E] px-6 py-6 animate-fadeIn">
+        <div className="md:hidden bg-[#14204A] border-b border-[#1C2B5E] px-6 py-6 animate-fadeIn">
           <nav className="flex flex-col gap-4 mb-6">
             {navLinks.map((link) => (
               <a
@@ -168,36 +149,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang, onLanguageChange, c
             ))}
           </nav>
 
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between bg-[#1C2B5E] p-3 rounded">
-              <span className="text-xs text-[#AEB8D6]">Til / Dil / Language:</span>
-              <div className="flex gap-2">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    onClick={() => {
-                      onLanguageChange(lang.code);
-                    }}
-                    className={`px-2.5 py-1 text-xs rounded font-bold transition-colors ${
-                      currentLang === lang.code
-                        ? 'bg-[#2BB3A6] text-[#14204A]'
-                        : 'bg-[#14204A] text-[#AEB8D6]'
-                    }`}
-                  >
-                    {lang.flag} {lang.code.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <a
-              href="#iletisim"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-sm py-3 rounded transition-colors"
-            >
-              {content.ctaButton}
-            </a>
-          </div>
+          <a
+            href="#iletisim"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block w-full text-center bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-sm py-3 rounded transition-colors"
+          >
+            {content.ctaButton}
+          </a>
         </div>
       )}
     </header>
