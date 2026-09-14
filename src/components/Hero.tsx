@@ -1,6 +1,6 @@
 import React from 'react';
 import { TranslationContent } from '../locales/translations';
-import { Sparkles, ArrowRight, Activity, Zap, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ArrowRight, Activity } from 'lucide-react';
 
 interface HeroProps {
   content: TranslationContent['hero'];
@@ -51,18 +51,6 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                 <span>{content.ctaExplore}</span>
               </a>
             </div>
-
-            {/* Micro Trust Indicators */}
-            <div className="mt-10 pt-6 border-t border-[#1C2B5E]/60 flex flex-wrap items-center gap-6 text-xs text-[#AEB8D6]">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2BB3A6]" />
-                <span>To'liq huquqiy va monetizatsiya tayyorgarligi</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#2BB3A6]" />
-                <span>Tezkor integratsiya & ASO</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Interactive Animated SVG Mark */}
@@ -89,7 +77,7 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                   viewBox="0 0 400 400"
                   className="w-full h-full overflow-visible"
                   role="img"
-                  aria-label="Turkey to Uzbekistan transfer animation"
+                  aria-label="Content transfer animation"
                 >
                   <defs>
                     <linearGradient id="turquoiseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -200,36 +188,6 @@ export const Hero: React.FC<HeroProps> = ({ content }) => {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Hero Bottom Stats Strip */}
-        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#1C2B5E]/30 p-6 md:p-8 rounded-2xl border border-[#1C2B5E]/70 backdrop-blur-sm">
-          <div className="flex flex-col border-b md:border-b-0 md:border-r border-[#1C2B5E]/80 pb-4 md:pb-0 md:pr-6">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#2BB3A6]">
-              {content.stats.marketReach.value}
-            </span>
-            <span className="text-sm text-[#AEB8D6] mt-1 font-medium">
-              {content.stats.marketReach.label}
-            </span>
-          </div>
-
-          <div className="flex flex-col border-b md:border-b-0 md:border-r border-[#1C2B5E]/80 pb-4 md:pb-0 md:px-6">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#F3F5F7]">
-              {content.stats.localization.value}
-            </span>
-            <span className="text-sm text-[#AEB8D6] mt-1 font-medium">
-              {content.stats.localization.label}
-            </span>
-          </div>
-
-          <div className="flex flex-col md:pl-6">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#2BB3A6]">
-              {content.stats.speed.value}
-            </span>
-            <span className="text-sm text-[#AEB8D6] mt-1 font-medium">
-              {content.stats.speed.label}
-            </span>
           </div>
         </div>
       </div>

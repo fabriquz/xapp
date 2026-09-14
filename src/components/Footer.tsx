@@ -39,8 +39,8 @@ export const Footer: React.FC<FooterProps> = ({ content, navContent }) => {
             <a href="#iletisim" className="hover:text-[#2BB3A6] transition-colors">
               {navContent.contact}
             </a>
-            <a href="mailto:info@xapp.uz" className="text-[#2BB3A6] hover:text-[#F3F5F7] transition-colors">
-              info@xapp.uz
+            <a href="mailto:bekirtamer@gmail.com" className="text-[#2BB3A6] hover:text-[#F3F5F7] transition-colors">
+              bekirtamer@gmail.com
             </a>
           </div>
         </div>

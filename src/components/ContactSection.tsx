@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TranslationContent } from '../locales/translations';
-import { Mail, MapPin, Phone, Clock, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import { Mail, MapPin, Phone, Clock, Send, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react';
 
 interface ContactProps {
   content: TranslationContent['contact'];
@@ -22,7 +22,7 @@ export const ContactSection: React.FC<ContactProps> = ({ content }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate fast network request
+    // Simulate fast submission
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
@@ -65,8 +65,8 @@ export const ContactSection: React.FC<ContactProps> = ({ content }) => {
             </div>
 
             {/* Direct Contact Cards */}
-            <div className="mt-12 space-y-5 pt-8 border-t border-white/20">
-              <h3 className="font-display font-bold text-lg text-white mb-4">
+            <div className="mt-10 space-y-4 pt-8 border-t border-white/20">
+              <h3 className="font-display font-bold text-lg text-white mb-3">
                 {content.infoHeading}
               </h3>
 
@@ -89,10 +89,10 @@ export const ContactSection: React.FC<ContactProps> = ({ content }) => {
                 <div>
                   <span className="block text-xs uppercase tracking-wider text-white/60 font-semibold">{content.emailLabel}</span>
                   <a
-                    href="mailto:info@xapp.uz"
+                    href="mailto:bekirtamer@gmail.com"
                     className="text-base font-bold hover:text-[#2BB3A6] transition-colors underline underline-offset-4"
                   >
-                    info@xapp.uz
+                    bekirtamer@gmail.com
                   </a>
                 </div>
               </div>
@@ -105,16 +105,43 @@ export const ContactSection: React.FC<ContactProps> = ({ content }) => {
                 <div>
                   <span className="block text-xs uppercase tracking-wider text-white/60 font-semibold">{content.phoneLabel}</span>
                   <a
-                    href="tel:+998710000000"
-                    className="text-base font-semibold hover:text-[#2BB3A6] transition-colors"
+                    href="tel:+998902777366"
+                    className="text-base font-bold hover:text-[#2BB3A6] transition-colors"
                   >
-                    +998 71 000 00 00
+                    +998 90 277 73 66
                   </a>
                 </div>
               </div>
 
+              {/* Instant Messengers: Telegram & WhatsApp */}
+              <div className="pt-2 flex flex-wrap gap-3">
+                {/* Telegram */}
+                <a
+                  href="https://t.me/+998902777366"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#229ED9]/20 hover:bg-[#229ED9] text-white border border-[#229ED9]/40 hover:border-[#229ED9] text-xs font-bold transition-all shadow-md"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+                  </svg>
+                  <span>Telegram</span>
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/998902777366"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366] text-white border border-[#25D366]/40 hover:border-[#25D366] text-xs font-bold transition-all shadow-md"
+                >
+                  <MessageCircle className="w-4 h-4 text-emerald-300" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+
               {/* Working Hours */}
-              <div className="flex items-start gap-4 text-white/90">
+              <div className="flex items-start gap-4 text-white/90 pt-2">
                 <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/15">
                   <Clock className="w-5 h-5 text-[#2BB3A6]" />
                 </div>
@@ -141,7 +168,7 @@ export const ContactSection: React.FC<ContactProps> = ({ content }) => {
                 </p>
                 <button
                   onClick={handleReset}
-                  className="mt-8 px-6 py-3 rounded bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-sm transition-colors"
+                  className="mt-8 px-6 py-3 rounded bg-[#2BB3A6] hover:bg-[#F3F5F7] text-[#14204A] font-bold text-sm transition-colors cursor-pointer"
                 >
                   {content.form.resetButton}
                 </button>
